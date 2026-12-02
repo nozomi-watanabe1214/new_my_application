@@ -38,13 +38,13 @@
         <div>
             <label>生年月日：</label>
             <?php
-            $year = $_POST['birth_year'] ?? '';
-            $month = $_POST['birth_month'] ?? '';
-            $day = $_POST['birth_day'] ?? '';
+            $year = $_POST['birth_year'];
+            $month = $_POST['birth_month'];
+            $day = $_POST['birth_day'];
             
             $birth_date = '';
             
-            $birth_date = sprintf('%04d年%02d月%02d日',
+            $birth_date = sprintf('%04d-%02d-%02d',
                                 $year,
                                 $month,
                                 $day
@@ -99,6 +99,15 @@
             <?php echo $_POST['address_3']; ?>
         </div>
         
+        <?php
+        $prefecture = $_POST['prefecture'];
+        $address_1 = $_POST['address_1'];
+        $address_2 = $_POST['address_2'];
+        $address_3 = $_POST['address_3'];
+        
+        $address = $prefecture.$address_1.$address_2.$address_3;
+        ?>
+        
         <div>
             <label>最終学歴：</label>
             <?php
@@ -146,14 +155,8 @@
                                         echo $_POST['gender']; ?>" name = "gender">
         <input type = "hidden" value = "<?php 
                                         echo $_POST['postal_code']; ?>" name = "postal_code">
-        <input type = "hidden" value = "<?php 
-                                        echo $_POST['prefecture']; ?>" name = "prefecture">
-        <input type = "hidden" value = "<?php 
-                                        echo $_POST['address_1']; ?>" name = "address_1">
-        <input type = "hidden" value = "<?php 
-                                        echo $_POST['address_2']; ?>" name = "address_2">
-        <input type = "hidden" value = "<?php 
-                                        echo $_POST['address_3']; ?>" name = "address_3">
+        <input type = "hidden" value="<?php echo htmlspecialchars($address, ENT_QUOTES, 'UTF-8'); ?>" 
+               name = "address">
         <input type = "hidden" value = "<?php 
                                         echo $_POST['educational_background']; ?>" name = "educational_background">
         <input type = "hidden" value = "<?php 

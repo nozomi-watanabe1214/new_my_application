@@ -21,7 +21,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $user = $stmt->fetch();
     
     if ($user && password_verify($password, $user['password'])){
-        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['id'] = $user['id'];
         $_SESSION['authority'] = $user['authority'];//password_verify()→ハッシュ化されたパスワードと一致するか検証するコード
         header('Location:http://localhost/new_my_application/index.php');
         exit;

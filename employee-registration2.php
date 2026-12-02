@@ -16,32 +16,32 @@
     <form method="post" action="?">
         
         <div>
-            <label>名前(性)</label>
+            <label>名前(性):</label>
             <?php echo $_POST['family_name']; ?>
         </div>
         
         <div>
-            <label>名前(名)</label>
+            <label>名前(名):</label>
             <?php echo $_POST['last_name']; ?>
         </div>
         
         <div>
-            <label>カナ(性)</label>
+            <label>カナ(性):</label>
             <?php echo $_POST['family_name_kana']; ?>
         </div>
     
         <div>
-            <label>カナ(名)</label>
+            <label>カナ(名):</label>
             <?php echo $_POST['last_name_kana']; ?>
         </div>
 
         <div>
-            <label>メールアドレス</label>
+            <label>メールアドレス:</label>
             <?php echo $_POST['mail']; ?>
         </div>
         
         <div>
-           <label>パスワード</label>
+           <label>パスワード:</label>
            <?php 
             $password = $_POST['password']??'';
             $pass = mb_strlen($password, 'UTF-8');
@@ -52,7 +52,7 @@
         </div>
         
         <div>
-            <label>性別</label>
+            <label>性別:</label>
             <?php 
             if($_POST['gender'] == 0){
                 echo "男";
@@ -63,12 +63,12 @@
         </div>
         
         <div>
-            <label>所属部署</label>
+            <label>所属部署:</label>
             <?php echo $_POST['department']; ?>
         </div>
         
         <div>
-            <label>アカウント権限</label>
+            <label>アカウント権限:</label>
             <?php
             if($_POST['authority'] == 0){
                 echo "一般";
@@ -80,7 +80,7 @@
     
         <input type = "submit" class = "button1" value = "前に戻る" formaction="javascript:history.back()">
     
-        <input type = "submit" class = "button2" value = "登録する" formaction="regist_complete.php" method="post">
+        <input type = "submit" class = "button2" value = "登録する" formaction="employee-registration3.php" method="post">
         <input type = "hidden" value = "<?php 
                                         echo $_POST['family_name']; ?>" name = "family_name">
         <input type = "hidden" value = "<?php 

@@ -3,7 +3,7 @@ session_start();
 
 $error_message = '';
 
-$dsn = "mysql:dbname=registration;host=localhost;charset=utf8";
+$dsn = "mysql:dbname=employee_management;host=localhost;charset=utf8";
 
 $user = "root";
 $password = "";
@@ -15,7 +15,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $mail = $_POST['mail'];
     $password = $_POST['password'];
     
-    $stmt = $pdo->prepare("SELECT id,mail,password,authority FROM account WHERE mail = :mail");
+    $stmt = $pdo->prepare("SELECT id,mail,password,authority FROM employee WHERE mail = :mail");
     $stmt->bindParam(':mail', $mail);
     $stmt->execute();
     $user = $stmt->fetch();
@@ -23,7 +23,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     if ($user && password_verify($password, $user['password'])){
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['authority'] = $user['authority'];//password_verify()→ハッシュ化されたパスワードと一致するか検証するコード
-        header('Location:http://localhost/7_Programing/index.php');
+        header('Location:http://localhost/new_my_application/index.php');
         exit;
     } else{
     echo '<h2><span style = "color:red;">エラーが発生したためログイン情報を取得できません。</span></h2>';
@@ -36,7 +36,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     <head>
         <meta charset="UTF-8">
         <title>社員ログイン画面</title>
-        <link rel = "stylesheet" type = "text/css" href = "style-login.css">
+        <link rel = "stylesheet" type = "text/css" href = "login.css">
     </head>
     
     <body>

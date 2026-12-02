@@ -38,6 +38,18 @@ form div > label:first-child{
     flex-shrink: 0;
 }
 
+select{
+    width: 100px;
+    border: 1px lightgray solid;
+    padding: 5px;
+    flex-shrink: 0;
+    color: black;
+}
+
+select[name="department"] {
+    width: 150px;
+}
+
 input.text{
     border: 1px lightgray solid;
     padding: 5px;

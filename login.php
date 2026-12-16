@@ -15,16 +15,20 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $mail = $_POST['mail'];
     $password = $_POST['password'];
     
-    $stmt = $pdo->prepare("SELECT id,mail,password,authority FROM employee WHERE mail = :mail");
-    $stmt->bindParam(':mail', $mail);
-    $stmt->execute();
-    $user = $stmt->fetch();
+    $stmt = $pdo->prepare("SELECT id, mail, password, authority FROM employee WHERE TRIM(mail) = TRIM(:mail)");
     
-    if ($user && password_verify($password, $user['password'])){
-        $_SESSION['id'] = $user['id'];
-        $_SESSION['authority'] = $user['authority'];//password_verify()→ハッシュ化されたパスワードと一致するか検証するコード
-        header('Location:http://localhost/new_my_application/index.php');
-        exit;
+    $stmt->bindValue(':mail', $mail, PDO::PARAM_STR);
+    $stmt->execute();
+    
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($user && password_verify($password, $user['password'])) {
+
+    $_SESSION['id'] = $user['id'];
+    $_SESSION['authority'] = $user['authority'];
+
+    header('Location: http://localhost/new_my_application/index2.php');
+    exit;
     } else{
     echo '<h2><span style = "color:red;">エラーが発生したためログイン情報を取得できません。</span></h2>';
 }
@@ -48,8 +52,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
                 
                 <div>
                 <label>メールアドレス</label>
-                <input type = "text" class = "text"
-                   size = "35" name = "mail" maxlength = "100" pattern = "^[0-9a-zA-Z\-\@\.]*$" required>
+                <input type = "text" class = "text" size = "35" name = "mail" maxlength = "100" required>
                 </div>
                 
                 <div>

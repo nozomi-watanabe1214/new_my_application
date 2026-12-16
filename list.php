@@ -1,6 +1,5 @@
 <?php
 
-//error_reporting(0);
 session_start();
 
 mb_internal_encoding("UTF8");
@@ -10,9 +9,6 @@ $dsn = "mysql:dbname=recruitment_management;host=localhost;charset=utf8";
 $user = "root";
 $password = "";
 
-//$columns = [$_POST['search_family_name'],$_POST['search_last_name'],$_POST['search_family_name_kana'],$_POST['search_last_name_kana'],
-//            $_POST['search_mail'],$_POST["search_gender"],$_POST['search_authority']]
-
 $rec_list = [];
 
 $dbh = new PDO($dsn, $user, $password, 
@@ -20,12 +16,10 @@ $dbh = new PDO($dsn, $user, $password,
 
 $search = isset($_POST['search']) ? trim ($_POST['search']) : "";
 
-    $conditions = array();//この配列$conditionsをANDでつなげる？？
-
-         if (isset($_POST["search_family_name"]) && $_POST["search_family_name"]!='') {
-         //$_POST[]がある かつ 空でないとき
-             $conditions[] = "family_name like '%".$_POST["search_family_name"]."%'";
-         }
+$conditions = array();
+if (isset($_POST["search_family_name"]) && $_POST["search_family_name"]!='') {
+    $conditions[] = "family_name like '%".$_POST["search_family_name"]."%'";
+}
 if (isset($_POST["search_last_name"]) && $_POST["search_last_name"]!='') {
     $conditions[] = "last_name like '%".$_POST["search_last_name"]."%'";
 }
@@ -47,45 +41,17 @@ if (isset($_POST["search_workplace"]) && $_POST["search_workplace"]!='') {
 if (isset($_POST["search_status"]) && $_POST["search_status"]!='') {
     $conditions[] = "status = $search_status";
 }
-//         var_dump(implode(" and ", $conditions));
-//         
-//         exit;
-    
-    $sql = "SELECT * FROM applicant";
-//    
-    $rec = $dbh->prepare($sql);
-    $rec->execute();
-//
-if (isset($conditions) && $conditions != '') {
-    
-//    $family_name = '%'.$_POST['search_family_name'].'%';
-//    $last_name = '%'.$_POST['search_last_name'].'%';
-//    $family_name_kana = '%'.$_POST['search_family_name_kana'].'%';
-//    $last_name_kana = '%'.$_POST['search_last_name_kana'].'%';
-//    $mail = '%'.$_POST['search_mail'].'%';
-//    $search_gender = $_POST['search_gender'];
-//    $search_authority = $_POST['search_authority'];
-    
-    $sql .= "WHERE family_name LIKE '%$conditions%' ORDER BY ID DESC";
-    //テーブルaccountからカラム「family_name」に$family_nameを含むものをSELECTする。
-       
-    $rec = $dbh->prepare($sql);
-    $rec->execute();
-}
 
 $sql = "SELECT * FROM applicant";
-if (isset($_POST['search_family_name']) && $_POST['search_family_name'] != '') {
-    $sql .= "WHERE family_name LIKE '%".$_POST['search_family_name']."%' ";
+if (!empty($conditions)) {
+    $sql .= " WHERE " . implode(" AND ", $conditions);
 }
-if (isset($_POST['search_last_name']) && $_POST['search_last_name'] != '') {
-    $sql .= "WHERE last_name LIKE '%".$_POST['search_last_name']."%' ";
-}
-$sql .= "ORDER BY ID DESC";
-var_dump($sql);
+$sql .= " ORDER BY ID DESC";
 
-if (isset($rec)) $rec_list = $rec->fetchAll(PDO::FETCH_ASSOC);
-$dbh=null;
+$stmt = $dbh->prepare($sql);
+$stmt->execute($conditions);
 
+$rec_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -93,7 +59,7 @@ $dbh=null;
     <head>
         <meta charset="UTF-8">
         <title>採用応募者一覧画面</title>
-        <link rel = "stylesheet" type = "text/css" href = "style5.css">
+        <link rel = "stylesheet" type = "text/css" href = "list.css">
     </head>
     
     <body>
@@ -140,19 +106,19 @@ $dbh=null;
         </tr>
         
         <tr>
-            <th>メールアドレス</th>
-            <td>
-                <input type = "text" name = "search_mail" 
-                       size = "50" value = "<?php 
-                                                  if(!empty($_POST['search_mail'])){
-                                              echo $_POST['search_mail']; } ?>">
-            </td>
-            
             <th>性別</th>
             <td>
                 <input type = "radio" name = "search_gender" value = "0" checked>男
                 <input type = "radio" name = "search_gender" value = "1">女 
                 <input type = "radio" name = "search_gender" value = "">両方 
+            </td>
+        
+            <th>最終学歴</th>
+            <td>
+                <select name = "search_educational_background">
+                <input type = "radio" name = "search_gender" value = "1">女 
+                <input type = "radio" name = "search_gender" value = "">両方
+                </select>
             </td>
         </tr>  
         
@@ -160,11 +126,28 @@ $dbh=null;
             <th>アカウント権限</th>
             <td>
                 <select name = "search_authority">
-                    <option value="0" <?php echo 'selected'; 
-                            ?>>一般
-                    </option>
-                    <option value="1">管理者</option>
-                    <option value=""></option>
+                    <option value="" disabled selected></option>
+                    <option value = "1">中学校卒業</option>
+                    <option value = "2">高等学校卒業</option>
+                    <option value = "3">専門学校卒業</option>
+                    <option value = "4">短期大学卒業</option>
+                    <option value = "5">四年制大学卒業</option>
+                    <option value = "6">大学院修了</option>
+                    <option value = "0">その他</option>
+                </select>
+            </td>
+            
+            <th>希望勤務地</th>
+            <td>
+                <select name = "search_authority">
+                    <option value="" disabled selected></option>
+                    <option value = "1">中学校卒業</option>
+                    <option value = "2">高等学校卒業</option>
+                    <option value = "3">専門学校卒業</option>
+                    <option value = "4">短期大学卒業</option>
+                    <option value = "5">四年制大学卒業</option>
+                    <option value = "6">大学院修了</option>
+                    <option value = "0">その他</option>
                 </select>
             </td>
             
